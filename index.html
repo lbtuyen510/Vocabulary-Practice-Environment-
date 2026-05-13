@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Environment Vocabulary Gap Fill</title>
+
+  <style>
+    /* 🎨 ĐỔI MÀU TẠI ĐÂY */
+    :root{
+      --primary:#059669;
+      --primary-dark:#047857;
+      --secondary:#10b981;
+      --light:#d1fae5;
+      --bg:#ecfdf5;
+      --card:#ffffff;
+      --danger:#dc2626;
+      --success:#16a34a;
+      --warning:#d97706;
+      --text:#1f2937;
+      --border:#a7f3d0;
+      --shadow:0 10px 25px rgba(0,0,0,0.08);
+      --radius:12px;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:linear-gradient(180deg,#ecfdf5,#d1fae5);
+      color:var(--text);
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+    }
+
+    .hero{
+      background:var(--card);
+      padding:24px;
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      border:2px solid var(--border);
+      margin-bottom:20px;
+    }
+
+    h1{
+      margin-top:0;
+      color:var(--primary-dark);
+      font-size:2rem;
+    }
+
+    .goal-box{
+      background:var(--light);
+      border-left:6px solid var(--primary);
+      padding:16px;
+      border-radius:var(--radius);
+      margin-top:16px;
+    }
+
+    .word-bank{
+      margin-top:20px;
+      background:#f0fdf4;
+      border:2px dashed var(--primary);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .word-bank h2{
+      margin-top:0;
+      color:var(--primary-dark);
+    }
+
+    .bank-grid{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .word-chip{
+      background:white;
+      border:2px solid var(--border);
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:0.2s;
+      font-weight:700;
+      min-height:44px;
+      display:flex;
+      align-items:center;
+    }
+
+    .word-chip:hover{
+      background:var(--primary);
+      color:white;
+      transform:translateY(-2px);
+    }
+
+    .selected-box{
+      margin-top:16px;
+      background:white;
+      border-radius:14px;
+      padding:14px;
+      border:2px solid var(--border);
+      font-weight:700;
+    }
+
+    .progress-wrap{
+      margin-top:20px;
+    }
+
+    .progress-bar{
+      width:100%;
+      height:22px;
+      background:#d1d5db;
+      border-radius:999px;
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      transition:0.3s;
+    }
+
+    .progress-text{
+      margin-top:8px;
+      font-weight:700;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    button{
+      border:none;
+      border-radius:12px;
+      padding:14px 18px;
+      cursor:pointer;
+      font-size:1rem;
+      font-weight:700;
+      min-height:44px;
+      min-width:44px;
+      transition:0.2s;
+    }
+
+    button:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-primary{
+      background:var(--primary);
+      color:white;
+    }
+
+    .btn-warning{
+      background:#fbbf24;
+      color:#111827;
+    }
+
+    .btn-danger{
+      background:#ef4444;
+      color:white;
+    }
+
+    .quiz{
+      display:grid;
+      gap:18px;
+    }
+
+    .card{
+      background:white;
+      border-radius:18px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      border:2px solid transparent;
+    }
+
+    .card.correct{
+      border-color:var(--success);
+      background:#f0fdf4;
+    }
+
+    .card.wrong{
+      border-color:var(--danger);
+      background:#fef2f2;
+    }
+
+    .question{
+      font-size:1.08rem;
+      font-weight:600;
+      margin-bottom:14px;
+    }
+
+    .answer-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .answer-input{
+      flex:1;
+      min-width:220px;
+      padding:14px;
+      border-radius:12px;
+      border:2px solid #cbd5e1;
+      font-size:1rem;
+      min-height:48px;
+    }
+
+    .answer-input:focus{
+      outline:none;
+      border-color:var(--primary);
+    }
+
+    .insert-btn{
+      background:var(--secondary);
+      color:white;
+    }
+
+    .feedback{
+      margin-top:12px;
+      font-weight:700;
+    }
+
+    .correct-text{
+      color:var(--success);
+    }
+
+    .wrong-text{
+      color:var(--danger);
+    }
+
+    .hint{
+      margin-top:10px;
+      background:#fef3c7;
+      border-left:5px solid var(--warning);
+      padding:10px;
+      border-radius:10px;
+    }
+
+    .explanation{
+      margin-top:10px;
+      background:#eff6ff;
+      border-left:5px solid #2563eb;
+      padding:12px;
+      border-radius:10px;
+    }
+
+    .result-screen{
+      display:none;
+      margin-top:25px;
+      background:white;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .result-screen.show{
+      display:block;
+    }
+
+    .score{
+      font-size:2rem;
+      font-weight:800;
+      color:var(--primary-dark);
+    }
+
+    .wrong-list{
+      text-align:left;
+      margin-top:20px;
+      background:#fef2f2;
+      padding:16px;
+      border-radius:14px;
+    }
+
+    .wrong-item{
+      background:white;
+      padding:12px;
+      border-left:5px solid var(--danger);
+      border-radius:10px;
+      margin-bottom:10px;
+    }
+
+    footer{
+      margin-top:30px;
+      text-align:center;
+      color:#4b5563;
+      font-size:0.9rem;
+    }
+
+    @media (max-width:768px){
+
+      body{
+        font-size:15px;
+      }
+
+      h1{
+        font-size:1.7rem;
+      }
+
+      .answer-row{
+        flex-direction:column;
+      }
+
+      button{
+        width:100%;
+      }
+    }
+
+    @media (max-width:375px){
+
+      body{
+        font-size:15px;
+      }
+
+      .question{
+        font-size:1rem;
+      }
+
+      .answer-input{
+        font-size:0.95rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="hero">
+
+    <h1>🌍 Environment Vocabulary Practice</h1>
+
+    <div class="goal-box">
+      <strong>🎯 Task Goal (TBL)</strong><br>
+      Học sinh nhìn Word Bank và chọn từ phù hợp để điền vào chỗ trống. 
+      Bạn cần đạt ít nhất <strong>15/20 câu đúng</strong> để hoàn thành nhiệm vụ.
+    </div>
+
+    <div class="word-bank">
+
+      <h2>📚 Word Bank (Mixed Order)</h2>
+
+      <div class="bank-grid" id="wordBank"></div>
+
+      <div class="selected-box">
+        🖱️ Từ đang chọn:
+        <span id="selectedWord">Chưa chọn từ nào</span>
+      </div>
+
+    </div>
+
+    <div class="progress-wrap">
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="progress-text" id="progressText">
+        0 / 20 câu đã làm
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="btn-primary" id="checkAllBtn">✅ Check All</button>
+    <button class="btn-warning" id="hintBtn">💡 Hint (5)</button>
+    <button class="btn-danger" id="resetBtn">🔄 Try Again / Reset</button>
+  </div>
+
+  <div class="quiz" id="quiz"></div>
+
+  <div class="result-screen" id="resultScreen"></div>
+
+  <footer>
+    Environment Vocabulary Gap Fill • Global Success 9 • Offline HTML Tool
+  </footer>
+
+</div>
+
+<script>
+
+/* ✏️ THAY NỘI DUNG TẠI ĐÂY */
+
+const DATA = [
+  {
+    sentence:"Many big cities suffer from ___ because of traffic and factories.",
+    answer:"smog",
+    hint:"Khói bụi ô nhiễm ở thành phố.",
+    explanation:"'Smog' là hiện tượng ô nhiễm không khí dày đặc."
+  },
+  {
+    sentence:"Cutting too many trees puts animals in ___.",
+    answer:"jeopardy",
+    hint:"Danger.",
+    explanation:"'Jeopardy' nghĩa là tình trạng nguy hiểm."
+  },
+  {
+    sentence:"Forests and oceans are important ___ for wildlife.",
+    answer:"animal habitats",
+    hint:"Nơi động vật sống.",
+    explanation:"'Animal habitats' là môi trường sống của động vật."
+  },
+  {
+    sentence:"Pollution can cause serious ___ for human health.",
+    answer:"repercussions",
+    hint:"Consequences.",
+    explanation:"'Repercussions' nghĩa là hậu quả."
+  },
+  {
+    sentence:"The sudden ___ of floods surprised many people.",
+    answer:"occurrence",
+    hint:"Event/happening.",
+    explanation:"'Occurrence' nghĩa là sự xảy ra."
+  },
+  {
+    sentence:"The government must take environmental issues into ___.",
+    answer:"consideration",
+    hint:"take into ______.",
+    explanation:"'Consideration' nghĩa là sự cân nhắc."
+  },
+  {
+    sentence:"New environmental problems continue to ___.",
+    answer:"emerge",
+    hint:"Appear.",
+    explanation:"'Emerge' nghĩa là xuất hiện."
+  },
+  {
+    sentence:"Global warming is melting the ___ quickly.",
+    answer:"ice caps",
+    hint:"Băng ở hai cực.",
+    explanation:"'Ice caps' là các mũ băng."
+  },
+  {
+    sentence:"Scientists study weather ___ to predict storms.",
+    answer:"patterns",
+    hint:"Repeated forms.",
+    explanation:"'Patterns' nghĩa là kiểu lặp lại."
+  },
+  {
+    sentence:"Factories release harmful ___ into rivers.",
+    answer:"substances",
+    hint:"Các chất nguy hiểm.",
+    explanation:"'Substances' nghĩa là các chất."
+  },
+  {
+    sentence:"Water and coal are valuable ___.",
+    answer:"natural resources",
+    hint:"Tài nguyên thiên nhiên.",
+    explanation:"'Natural resources' là tài nguyên thiên nhiên."
+  },
+  {
+    sentence:"The city introduced strict ___ to reduce pollution.",
+    answer:"measures",
+    hint:"Solutions/actions.",
+    explanation:"'Measures' nghĩa là biện pháp."
+  },
+  {
+    sentence:"Using cloth bags is one of many ___.",
+    answer:"sustainable habits",
+    hint:"Thói quen tốt cho môi trường.",
+    explanation:"'Sustainable habits' là các thói quen bền vững."
+  },
+  {
+    sentence:"Proper waste ___ helps keep the environment clean.",
+    answer:"disposal",
+    hint:"Xử lý rác.",
+    explanation:"'Disposal' nghĩa là xử lý rác thải."
+  },
+  {
+    sentence:"Deforestation has ___ on climate change.",
+    answer:"tremendous effects",
+    hint:"Very big effects.",
+    explanation:"'Tremendous effects' nghĩa là tác động rất lớn."
+  },
+  {
+    sentence:"Without clean water, Earth may become an ___.",
+    answer:"uninhabitable planet",
+    hint:"Không thể sống.",
+    explanation:"'Uninhabitable planet' là hành tinh không thể sinh sống."
+  },
+  {
+    sentence:"Tourism can improve many ___.",
+    answer:"local economies",
+    hint:"Kinh tế địa phương.",
+    explanation:"'Local economies' là nền kinh tế địa phương."
+  },
+  {
+    sentence:"___ can seriously damage marine life.",
+    answer:"oil spills",
+    hint:"Tai nạn tràn dầu.",
+    explanation:"'Oil spills' là các vụ tràn dầu."
+  },
+  {
+    sentence:"Factories can cause ___, which harms plants and lakes.",
+    answer:"acidic precipitation",
+    hint:"Acid rain.",
+    explanation:"'Acidic precipitation' là mưa axit."
+  },
+  {
+    sentence:"Rising ___ threaten many coastal cities.",
+    answer:"sea levels",
+    hint:"Mực nước biển.",
+    explanation:"'Sea levels' nghĩa là mực nước biển."
+  }
+];
+
+function shuffleArray(array){
+
+  const arr = [...array];
+
+  for(let i = arr.length - 1; i > 0; i--){
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+
+  return arr;
+}
+
+const WORD_BANK = shuffleArray([
+  "smog",
+  "jeopardy",
+  "animal habitats",
+  "repercussions",
+  "occurrence",
+  "consideration",
+  "emerge",
+  "ice caps",
+  "patterns",
+  "substances",
+  "natural resources",
+  "measures",
+  "sustainable habits",
+  "disposal",
+  "tremendous effects",
+  "uninhabitable planet",
+  "local economies",
+  "oil spills",
+  "acidic precipitation",
+  "sea levels"
+]);
+
+const quiz = document.getElementById("quiz");
+const wordBank = document.getElementById("wordBank");
+const selectedWordText = document.getElementById("selectedWord");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const resultScreen = document.getElementById("resultScreen");
+
+let selectedWord = "";
+let hintLeft = 5;
+
+function normalize(text){
+
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g," ");
+}
+
+function renderWordBank(){
+
+  wordBank.innerHTML = "";
+
+  WORD_BANK.forEach(word=>{
+
+    const chip = document.createElement("div");
+
+    chip.className = "word-chip";
+
+    chip.textContent = word;
+
+    chip.addEventListener("click",()=>{
+
+      selectedWord = word;
+
+      selectedWordText.textContent = word;
+    });
+
+    wordBank.appendChild(chip);
+  });
+}
+
+function renderQuiz(){
+
+  quiz.innerHTML = "";
+
+  DATA.forEach((item,index)=>{
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    card.id = `card-${index}`;
+
+    card.innerHTML = `
+      <div class="question">
+        <strong>Câu ${index+1}:</strong>
+        ${item.sentence}
+      </div>
+
+      <div class="answer-row">
+
+        <input
+          type="text"
+          class="answer-input"
+          id="input-${index}"
+          placeholder="Điền đáp án..."
+        />
+
+        <button class="insert-btn" onclick="insertWord(${index})">
+          📥 Chèn từ
+        </button>
+
+      </div>
+
+      <div class="feedback" id="feedback-${index}"></div>
+
+      <div id="extra-${index}"></div>
+    `;
+
+    quiz.appendChild(card);
+
+    const input = document.getElementById(`input-${index}`);
+
+    input.addEventListener("blur",()=>{
+
+      if(input.value.trim() !== ""){
+        checkAnswer(index);
+      }
+    });
+  });
+
+  updateProgress();
+}
+
+function insertWord(index){
+
+  if(selectedWord === ""){
+
+    alert("Hãy chọn một từ trong Word Bank!");
+
+    return;
+  }
+
+  document.getElementById(`input-${index}`).value = selectedWord;
+
+  checkAnswer(index);
+}
+
+function checkAnswer(index){
+
+  const input = document.getElementById(`input-${index}`);
+
+  const feedback = document.getElementById(`feedback-${index}`);
+
+  const extra = document.getElementById(`extra-${index}`);
+
+  const card = document.getElementById(`card-${index}`);
+
+  const userAnswer = normalize(input.value);
+
+  const correctAnswer = normalize(DATA[index].answer);
+
+  if(userAnswer === correctAnswer){
+
+    card.classList.remove("wrong");
+
+    card.classList.add("correct");
+
+    feedback.innerHTML = `
+      <span class="correct-text">
+        ✅ Chính xác!
+      </span>
+    `;
+
+    extra.innerHTML = "";
+
+  }else{
+
+    card.classList.remove("correct");
+
+    card.classList.add("wrong");
+
+    feedback.innerHTML = `
+      <span class="wrong-text">
+        ❌ Chưa đúng.
+      </span>
+    `;
+
+    extra.innerHTML = `
+      <div class="explanation">
+        <strong>Đáp án đúng:</strong> ${DATA[index].answer}<br>
+        <strong>Giải thích:</strong> ${DATA[index].explanation}
+      </div>
+    `;
+  }
+
+  updateProgress();
+}
+
+function updateProgress(){
+
+  let completed = 0;
+
+  DATA.forEach((_,index)=>{
+
+    const value = document.getElementById(`input-${index}`).value.trim();
+
+    if(value !== ""){
+      completed++;
+    }
+  });
+
+  const percent = (completed / DATA.length) * 100;
+
+  progressFill.style.width = percent + "%";
+
+  progressText.textContent = `${completed} / ${DATA.length} câu đã làm`;
+}
+
+function checkAll(){
+
+  let score = 0;
+
+  let wrongItems = [];
+
+  DATA.forEach((item,index)=>{
+
+    checkAnswer(index);
+
+    const user = normalize(
+      document.getElementById(`input-${index}`).value
+    );
+
+    const answer = normalize(item.answer);
+
+    if(user === answer){
+
+      score++;
+
+    }else{
+
+      wrongItems.push({
+        number:index+1,
+        sentence:item.sentence,
+        answer:item.answer
+      });
+    }
+  });
+
+  showResult(score,wrongItems);
+}
+
+function showResult(score,wrongItems){
+
+  const threshold = Math.round(DATA.length * 0.75);
+
+  if(score >= threshold){
+
+    resultScreen.className = "result-screen show";
+
+    resultScreen.innerHTML = `
+      <h2>🎉 Task Complete!</h2>
+
+      <div class="score">
+        ${score}/${DATA.length}
+      </div>
+
+      <p>
+        Tuyệt vời! Bạn đã hoàn thành nhiệm vụ.
+      </p>
+    `;
+
+  }else{
+
+    let wrongHTML = "";
+
+    wrongItems.forEach(item=>{
+
+      wrongHTML += `
+        <div class="wrong-item">
+          <strong>Câu ${item.number}:</strong>
+          ${item.sentence}<br>
+
+          <strong>Đáp án:</strong>
+          ${item.answer}
+        </div>
+      `;
+    });
+
+    resultScreen.className = "result-screen show";
+
+    resultScreen.innerHTML = `
+      <h2>🔄 Try Again</h2>
+
+      <div class="score">
+        ${score}/${DATA.length}
+      </div>
+
+      <p>
+        Bạn cần ít nhất ${threshold}/${DATA.length} câu đúng.
+      </p>
+
+      <div class="wrong-list">
+        <strong>📌 Các câu cần luyện thêm:</strong>
+        ${wrongHTML}
+      </div>
+    `;
+  }
+
+  resultScreen.scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function useHint(){
+
+  if(hintLeft <= 0){
+
+    alert("Bạn đã dùng hết lượt hint!");
+
+    return;
+  }
+
+  let shown = false;
+
+  DATA.forEach((item,index)=>{
+
+    if(shown) return;
+
+    const input = document.getElementById(`input-${index}`);
+
+    if(normalize(input.value) !== normalize(item.answer)){
+
+      document.getElementById(`extra-${index}`).innerHTML = `
+        <div class="hint">
+          💡 Hint: ${item.hint}
+        </div>
+      `;
+
+      shown = true;
+    }
+  });
+
+  if(shown){
+
+    hintLeft--;
+
+    document.getElementById("hintBtn").textContent =
+      `💡 Hint (${hintLeft})`;
+  }
+}
+
+function resetQuiz(){
+
+  selectedWord = "";
+
+  selectedWordText.textContent = "Chưa chọn từ nào";
+
+  hintLeft = 5;
+
+  document.getElementById("hintBtn").textContent =
+    `💡 Hint (${hintLeft})`;
+
+  renderWordBank();
+
+  renderQuiz();
+
+  resultScreen.className = "result-screen";
+
+  resultScreen.innerHTML = "";
+}
+
+document.getElementById("checkAllBtn")
+  .addEventListener("click",checkAll);
+
+document.getElementById("hintBtn")
+  .addEventListener("click",useHint);
+
+document.getElementById("resetBtn")
+  .addEventListener("click",resetQuiz);
+
+renderWordBank();
+
+renderQuiz();
+
+</script>
+
+</body>
+</html>
